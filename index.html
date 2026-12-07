@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIGHT ON · Tri, Run, Trail et Bike en Lorraine</title>
+<meta name="description" content="LIGHT ON organise des triathlons, des courses à pied, un trail et une cyclosportive en Lorraine. Quatre univers, un seul état d'esprit : le goût de l'effort, grandeur nature.">
+<link rel="canonical" href="https://www.lightongroup.com/">
+<meta property="og:title" content="LIGHT ON · Tri, Run, Trail et Bike">
+<meta property="og:description" content="Nager, courir, grimper ou rouler : quatre façons de venir transpirer en Lorraine.">
+<meta property="og:image" content="https://www.lightongroup.com/assets/img/hero.webp">
+<meta name="theme-color" content="#232323">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/LemonMilkBold.woff2" crossorigin>
+<style>
+  @font-face { font-family: "Lemon Milk"; src: url("assets/fonts/LemonMilk.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Lemon Milk"; src: url("assets/fonts/LemonMilkBold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Roboto LOT"; src: url("assets/fonts/Roboto-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Roboto LOT"; src: url("assets/fonts/Roboto-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Roboto LOT"; src: url("assets/fonts/Roboto-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+  :root {
+    --bg: #232323; --bg-2: #1b1b1b; --surface: #2b2b2b;
+    --text: #f4f1ee; --muted: #a8a4a0; --faint: #777370;
+    --line: rgba(255,255,255,.10); --line-2: rgba(255,255,255,.18);
+    --accent: #ed5f3e; --accent-2: #f3795b; --on-accent: #232323;
+    --maxw: 1320px; --gutter: clamp(20px, 4vw, 48px);
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --font: "Roboto LOT", ui-sans-serif, system-ui, sans-serif;
+    --display: "Lemon Milk", "Roboto LOT", ui-sans-serif, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  .wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 12px; top: 12px; z-index: 99; background: var(--accent); color: var(--on-accent); padding: 8px 12px; }
+  em { font-style: normal; color: var(--accent); }
+  .sq { color: var(--accent); }
+  .nw { white-space: nowrap; }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 14px 20px; border-radius: 8px; border: 1px solid transparent; transition: background .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease), transform .18s var(--ease); }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { background: var(--accent-2); transform: translateY(-1px); }
+  .btn-ghost { border-color: var(--line-2); }
+  .btn-ghost:hover { border-color: var(--text); transform: translateY(-1px); }
+  .idx { display: inline-flex; gap: 12px; font-family: var(--display); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+  .idx b { color: var(--accent); }
+
+  /* ===== NAV ===== */
+  .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 78px; }
+  .brand img { height: 54px; width: auto; }
+  .nav-links { display: flex; gap: 30px; }
+  .nav-links a { font-family: var(--display); font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); transition: color .15s var(--ease); }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.new::after { content: "Nouveau"; margin-left: 7px; padding: 2px 5px; border-radius: 4px; background: var(--accent); color: var(--on-accent); font-size: 8.5px; letter-spacing: .08em; vertical-align: 2px; }
+
+  /* ===== HERO ===== */
+  .hero { position: relative; overflow: hidden; padding-block: clamp(70px, 11vw, 150px) clamp(56px, 8vw, 110px); background: radial-gradient(110% 90% at 85% 20%, #303030 0%, var(--bg) 55%, var(--bg-2) 100%); }
+  .hero .bolt { position: absolute; right: max(24px, calc((100vw - var(--maxw)) / 2 + 40px)); top: 50%; transform: translateY(-50%); height: 78%; width: auto; pointer-events: none; }
+  .hero h1 { position: relative; font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(38px, 7vw, 104px); line-height: .98; letter-spacing: -.005em; margin: 0 0 30px; max-width: 13ch; }
+  .hero p.lead { position: relative; color: var(--muted); font-size: clamp(17px, 1.6vw, 21px); max-width: 600px; margin: 0 0 36px; }
+  .hero p.lead strong { color: var(--text); font-weight: 500; }
+  .hero .actions { position: relative; display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* ===== COMPTE A REBOURS ===== */
+  .next { background: var(--accent); color: var(--on-accent); }
+  .next-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding-block: 18px; font-family: var(--display); text-transform: uppercase; }
+  .next-lab { font-size: 12px; letter-spacing: .1em; }
+  .next-lab b { display: block; font-size: clamp(15px, 1.6vw, 19px); letter-spacing: .03em; margin-top: 3px; }
+  .next-count { display: flex; align-items: baseline; gap: 10px; }
+  .next-count .n { font-weight: 700; font-size: clamp(34px, 4vw, 52px); line-height: 1; }
+  .next-count .u { font-size: 12px; letter-spacing: .12em; }
+  .next a.go { font-size: 12px; letter-spacing: .08em; border-bottom: 2px solid currentColor; padding-bottom: 2px; }
+
+  /* ===== UNIVERS ===== */
+  .worlds-sec { padding-block: clamp(70px, 9vw, 130px) 0; }
+  .sec-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: clamp(30px, 4vw, 54px); }
+  .sec-top h2 { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(28px, 4vw, 54px); line-height: 1.02; margin: 0; }
+  .sec-top p { color: var(--muted); max-width: 420px; margin: 0; }
+
+  .worlds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--bg-2); }
+  .world { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: min(86vh, 780px); padding: clamp(22px, 2.2vw, 32px); }
+  .world .photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transform: scale(1.03); filter: saturate(.8) brightness(.95); transition: transform 1.1s var(--ease), filter .6s var(--ease); }
+  .world::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(27,27,27,.8) 0%, rgba(27,27,27,.15) 26%, rgba(27,27,27,.35) 46%, rgba(27,27,27,.9) 64%, #1b1b1b 88%); }
+  .world::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+  .world:hover .photo, .world:focus-visible .photo { transform: scale(1.08); filter: saturate(1) brightness(1); }
+  .world:hover::after, .world:focus-visible::after { transform: scaleX(1); }
+  .world:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .world .logo { width: min(210px, 78%); height: auto; filter: drop-shadow(0 2px 14px rgba(0,0,0,.35)); }
+  .world .body { margin-top: auto; }
+  .world .sport { font-family: var(--display); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+  .world h3 { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(20px, 1.75vw, 26px); line-height: 1.12; margin: 0 0 14px; }
+  .world p.txt { font-size: 15px; color: rgba(244,241,238,.84); margin: 0 0 20px; max-width: 34ch; }
+  .facts { list-style: none; margin: 0 0 24px; padding: 14px 0 0; border-top: 1px solid var(--line-2); display: grid; gap: 7px; }
+  .facts li { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--muted); }
+  .facts li strong { color: var(--text); font-weight: 500; }
+  .world .cta { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  .world .cta .arr { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line-2); transition: background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease), transform .2s var(--ease); }
+  .world:hover .cta .arr { background: var(--accent); border-color: var(--accent); color: var(--on-accent); transform: translateX(4px); }
+
+  /* Patch NOUVEAU */
+  .patch { position: absolute; top: 18px; right: 18px; width: 104px; height: 104px; display: grid; place-items: center; text-align: center; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: .05em; line-height: 1.1; transform: rotate(-12deg); box-shadow: 0 10px 28px rgba(0,0,0,.4); animation: wobble 5s var(--ease) infinite; }
+  .patch::before { content: ""; position: absolute; inset: 6px; border: 1.5px dashed rgba(35,35,35,.5); border-radius: 50%; }
+  .patch small { display: block; font-weight: 400; font-size: 9.5px; letter-spacing: .12em; margin-top: 3px; }
+  @keyframes wobble { 0%, 88%, 100% { transform: rotate(-12deg) scale(1); } 92% { transform: rotate(-3deg) scale(1.08); } 96% { transform: rotate(-16deg) scale(1.02); } }
+
+  /* ===== CALENDRIER ===== */
+  .cal { padding-block: clamp(80px, 10vw, 140px); background: var(--bg-2); }
+  .cal-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); }
+  .cal-list a { display: grid; grid-template-columns: 170px 150px 1fr auto; align-items: center; gap: 20px; padding: 22px 6px; border-bottom: 1px solid var(--line); transition: background .2s var(--ease), padding .2s var(--ease); }
+  .cal-list a:hover { background: rgba(255,255,255,.03); padding-inline: 16px; }
+  .cal-date { font-family: var(--display); font-weight: 700; font-size: clamp(17px, 1.6vw, 22px); text-transform: uppercase; }
+  .cal-date small { display: block; font-weight: 400; font-size: 11px; letter-spacing: .12em; color: var(--muted); margin-top: 4px; }
+  .cal-tag { justify-self: start; font-family: var(--display); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(237,95,62,.45); border-radius: 6px; padding: 5px 9px; }
+  .cal-name { font-size: 17px; font-weight: 500; }
+  .cal-name span { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  .cal-arr { font-family: var(--display); font-size: 18px; color: var(--muted); transition: color .2s var(--ease), transform .2s var(--ease); }
+  .cal-list a:hover .cal-arr { color: var(--accent); transform: translateX(4px); }
+  .cal-name span.badge { display: inline-block; font-size: 9px; color: var(--on-accent); margin-top: 0; }
+  .cal-list .badge { margin-left: 8px; padding: 2px 6px; border-radius: 4px; background: var(--accent); color: var(--on-accent); font-family: var(--display); font-size: 9px; letter-spacing: .08em; vertical-align: 3px; }
+
+  /* ===== MANIFESTE ===== */
+  .manif { position: relative; overflow: hidden; isolation: isolate; padding-block: clamp(90px, 12vw, 170px); }
+  .manif img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .manif::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(27,27,27,.92) 0%, rgba(27,27,27,.7) 50%, rgba(27,27,27,.35) 100%); }
+  .manif p.big { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(26px, 3.8vw, 52px); line-height: 1.08; margin: 0 0 26px; max-width: 20ch; }
+  .manif p.small { color: rgba(244,241,238,.82); font-size: 17px; max-width: 520px; margin: 0; }
+
+  /* ===== FOOTER ===== */
+  footer { border-top: 1px solid var(--line); padding-block: 60px 30px; color: var(--muted); font-size: 14.5px; }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+  .foot-brand img { height: 64px; width: auto; margin-bottom: 18px; }
+  .foot-brand p { max-width: 34ch; margin: 0; }
+  .foot-h { font-family: var(--display); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--text); margin: 0 0 14px; }
+  .foot-col a { display: block; margin-bottom: 8px; transition: color .15s var(--ease); }
+  .foot-col a:hover { color: var(--accent); }
+  .foot-bottom { margin-top: 50px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 13px; color: var(--faint); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  .foot-bottom .tag { font-family: var(--display); letter-spacing: .06em; text-transform: uppercase; }
+
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1100px) {
+    .worlds { grid-template-columns: repeat(2, 1fr); }
+    .world { min-height: 640px; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .brand img { height: 42px; }
+    .hero .bolt { right: -120px; opacity: .45; }
+    .worlds { grid-template-columns: 1fr; }
+    .world { min-height: 580px; }
+    .patch { width: 88px; height: 88px; font-size: 12px; }
+    .cal-list a { grid-template-columns: 1fr auto; gap: 8px 14px; }
+    .cal-tag { grid-column: 1; grid-row: 1; }
+    .cal-date { grid-column: 1; grid-row: 2; }
+    .cal-name { grid-column: 1; grid-row: 3; }
+    .cal-arr { grid-column: 2; grid-row: 1 / 4; }
+    .foot-grid { grid-template-columns: 1fr; gap: 30px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#univers">Aller au contenu</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./" aria-label="LIGHT ON, accueil"><img src="assets/logo/light-on.svg" alt="LIGHT ON" width="89" height="50"></a>
+    <nav class="nav-links" aria-label="Nos univers">
+      <a href="https://www.lightontri.com/">Tri</a>
+      <a href="https://www.lightonrun.com/">Run</a>
+      <a href="https://www.lightontrail.com/">Trail</a>
+      <a class="new" href="https://www.lightonbike.com/">Bike</a>
+    </nav>
+    <a class="btn btn-primary" href="#calendrier">Calendrier 2027</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <svg class="bolt" viewBox="500 220 380 940" aria-hidden="true"><polygon fill="#ed5f3e" points="861.4 229.3 820.4 229.3 737.01 650.75 638.85 525.16 523.33 1149.33 564.19 1149.33 659.9 627.39 758.19 753.11 861.4 229.3"/></svg>
+    <div class="wrap">
+      <span class="idx"><b>LIGHT ON</b> Tri · Run · Trail · Bike</span>
+      <h1>Le goût de l'<em>effort</em>, grandeur <span class="nw"><em>nature</em><span class="sq">.</span></span></h1>
+      <p class="lead">Nager, courir, grimper ou rouler&nbsp;: <strong>quatre façons de venir transpirer en Lorraine</strong>. Choisissez la vôtre, on s'occupe du reste.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#univers">Choisir mon univers</a>
+        <a class="btn btn-ghost" href="#calendrier">Voir les dates 2027 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROCHAIN DEPART ===== -->
+  <section class="next" aria-label="Prochain départ">
+    <div class="wrap next-inner">
+      <div class="next-lab">Prochain départ <b id="nextName">LIGHT ON TRAIL Pierre-Percée*** · 4 avril 2027</b></div>
+      <div class="next-count" role="timer"><span class="n" id="nextDays">—</span><span class="u">jours</span></div>
+      <a class="go" id="nextLink" href="https://www.lightontrail.com/">J'y vais →</a>
+    </div>
+  </section>
+
+  <!-- ===== UNIVERS ===== -->
+  <section class="worlds-sec" id="univers">
+    <div class="wrap sec-top">
+      <div><span class="idx"><b>01</b> Nos univers</span><h2>Quatre terrains de <span class="nw">jeu<span class="sq">.</span></span></h2></div>
+      <p>Même équipe, même état d'esprit. Vous choisissez le sport, on prépare le reste&nbsp;: parcours, ravitos, ambiance.</p>
+    </div>
+
+    <div class="worlds">
+
+      <a class="world" id="tri" href="https://www.lightontri.com/">
+        <img class="photo" src="assets/img/tri.webp" alt="" loading="lazy">
+        <img class="logo" src="assets/logo/light-on-tri.svg" alt="LIGHT ON TRI" width="210" height="118">
+        <div class="body">
+          <p class="sport">Triathlon</p>
+          <h3>Trois lacs, trois <span class="nw">dates<span class="sq">.</span></span></h3>
+          <p class="txt">Woippy, Pierre-Percée, Madine. Du Kids au L, il y a forcément un format à votre taille.</p>
+          <ul class="facts">
+            <li><strong>Woippy</strong><span>16 mai</span></li>
+            <li><strong>Pierre-Percée</strong><span>12-13 juin</span></li>
+            <li><strong>Madine</strong><span>18-19 sept.</span></li>
+          </ul>
+          <span class="cta"><span class="arr">→</span> lightontri.com</span>
+        </div>
+      </a>
+
+      <a class="world" id="run" href="https://www.lightonrun.com/">
+        <img class="photo" src="assets/img/run.webp" alt="" loading="lazy">
+        <img class="logo" src="assets/logo/light-on-run.svg" alt="LIGHT ON RUN" width="210" height="118">
+        <div class="body">
+          <p class="sport">Course à pied</p>
+          <h3>Deux distances, un seul <span class="nw">lac<span class="sq">.</span></span></h3>
+          <p class="txt">Le 10 KM* entre rive et forêt, ou le Semi-Marathon** pour le grand tour du lac de Madine. À plat, et le pont de l'Ascension pour récupérer.</p>
+          <ul class="facts">
+            <li><strong>Madine</strong><span>6 mai</span></li>
+            <li><strong>Distances</strong><span>10 · 21,1 km</span></li>
+            <li><strong>Édition</strong><span>6e</span></li>
+          </ul>
+          <span class="cta"><span class="arr">→</span> lightonrun.com</span>
+        </div>
+      </a>
+
+      <a class="world" id="trail" href="https://www.lightontrail.com/">
+        <img class="photo" src="assets/img/trail.webp" alt="" loading="lazy">
+        <img class="logo" src="assets/logo/light-on-trail.svg" alt="LIGHT ON TRAIL" width="210" height="118">
+        <div class="body">
+          <p class="sport">Trail</p>
+          <h3>Pierre-Percée, côté <span class="nw">sentiers<span class="sq">.</span></span></h3>
+          <p class="txt">17, 37 ou 54 km&nbsp;: trois façons de découvrir Pierre-Percée. Une seule règle&nbsp;: en profiter.</p>
+          <ul class="facts">
+            <li><strong>Pierre-Percée</strong><span>4 avril</span></li>
+            <li><strong>Distances</strong><span>17 · 37 · 54 km</span></li>
+          </ul>
+          <span class="cta"><span class="arr">→</span> lightontrail.com</span>
+        </div>
+      </a>
+
+      <a class="world" id="bike" href="https://www.lightonbike.com/">
+        <img class="photo" src="assets/img/bike.webp" alt="" loading="lazy">
+        <span class="patch" aria-label="Nouveau en 2027"><span>NOUVEAU<small>2027</small></span></span>
+        <img class="logo" src="assets/logo/light-on-bike.svg" alt="LIGHT ON BIKE" width="210" height="118">
+        <div class="body">
+          <p class="sport">Cyclosportive</p>
+          <h3>Le petit dernier roule <span class="nw">vite<span class="sq">.</span></span></h3>
+          <p class="txt">80 ou 145 km au départ de Pierre-Percée, jusqu'à six cols, dont le Donon. La version courte, pas la version plate.</p>
+          <ul class="facts">
+            <li><strong>Pierre-Percée</strong><span>5 sept.</span></li>
+            <li><strong>Inscriptions</strong><span>15 déc. · 20h</span></li>
+          </ul>
+          <span class="cta"><span class="arr">→</span> lightonbike.com</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ===== CALENDRIER ===== -->
+  <section class="cal" id="calendrier">
+    <div class="wrap">
+      <div class="sec-top">
+        <div><span class="idx"><b>02</b> Saison 2027</span><h2>Bloquez les <span class="nw">dates<span class="sq">.</span></span></h2></div>
+        <p>Six rendez-vous d'avril à septembre. De quoi caler un objectif… ou plusieurs.</p>
+      </div>
+      <ul class="cal-list">
+        <li><a href="https://www.lightontrail.com/"><span class="cal-date">4 avril<small>Dimanche</small></span><span class="cal-tag">Trail</span><span class="cal-name">LIGHT ON TRAIL Pierre-Percée***<span>17, 37 et 54 km</span></span><span class="cal-arr">→</span></a></li>
+        <li><a href="https://www.lightonrun.com/"><span class="cal-date">6 mai<small>Jeudi de l'Ascension</small></span><span class="cal-tag">Run</span><span class="cal-name">LIGHT ON RUN Madine**<span>10 KM* et Semi-Marathon**</span></span><span class="cal-arr">→</span></a></li>
+        <li><a href="https://www.lightontri.com/woippy.html"><span class="cal-date">16 mai<small>Dimanche</small></span><span class="cal-tag">Tri</span><span class="cal-name">LIGHT ON TRI Woippy<span>Formats S et M, RUN 6 km</span></span><span class="cal-arr">→</span></a></li>
+        <li><a href="https://www.lightontri.com/pierre-percee.html"><span class="cal-date">12-13 juin<small>Week-end</small></span><span class="cal-tag">Tri</span><span class="cal-name">LIGHT ON TRI Pierre-Percée***<span>S, M, L, Kids et RUN 5 km</span></span><span class="cal-arr">→</span></a></li>
+        <li><a href="https://www.lightonbike.com/"><span class="cal-date">5 sept.<small>Dimanche</small></span><span class="cal-tag">Bike</span><span class="cal-name">LIGHT ON BIKE Pierre-Percée***<span class="badge">Nouveau</span><span>Cyclosportive 80 et 145 km</span></span><span class="cal-arr">→</span></a></li>
+        <li><a href="https://www.lightontri.com/madine.html"><span class="cal-date">18-19 sept.<small>Week-end</small></span><span class="cal-tag">Tri</span><span class="cal-name">LIGHT ON TRI Madine<span>S, M, L, Kids et RUN 7 km</span></span><span class="cal-arr">→</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== MANIFESTE ===== -->
+  <section class="manif">
+    <img src="assets/img/hero.webp" alt="" loading="lazy">
+    <div class="wrap">
+      <span class="idx"><b>03</b> L'esprit LIGHT ON</span>
+      <p class="big">On vient pour le chrono. On reste pour <em>l'ambiance</em><span class="sq">.</span></p>
+      <p class="small">Des parcours au bord des lacs et dans les forêts lorraines, des bénévoles aux petits soins et un village d'arrivée où l'on prend le temps. Compétiteurs ou curieux, tout le monde a sa place sur la ligne de départ.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo/light-on.svg" alt="LIGHT ON" width="114" height="64">
+        <p>Triathlons, course à pied, trail et cyclosportive en Lorraine. Le goût de l'effort, grandeur nature.</p>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h">Nos univers</p>
+        <a href="https://www.lightontri.com/">LIGHT ON TRI</a>
+        <a href="https://www.lightonrun.com/">LIGHT ON RUN</a>
+        <a href="https://www.lightontrail.com/">LIGHT ON TRAIL</a>
+        <a href="https://www.lightonbike.com/">LIGHT ON BIKE</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h">Suivre</p>
+        <a href="https://www.instagram.com/lighton_tri/" target="_blank" rel="noopener">Instagram TRI</a>
+        <a href="https://www.instagram.com/lighton_run/" target="_blank" rel="noopener">Instagram RUN</a>
+        <a href="https://www.instagram.com/lighton_trail/" target="_blank" rel="noopener">Instagram TRAIL</a>
+        <a href="https://www.instagram.com/lighton_bike/" target="_blank" rel="noopener">Instagram BIKE</a>
+        <a href="https://www.facebook.com/lightontri" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.youtube.com/@lightontri" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.linkedin.com/company/light-on-events" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="foot-col">
+        <p class="foot-h">Contact</p>
+        <a href="mailto:hello@lightontri.com">hello@lightontri.com</a>
+        <a href="tel:+33374475652">03 74 47 56 52</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 LIGHT ON. Tous droits réservés.</span>
+      <span class="tag">Le goût de l'effort, grandeur nature.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Prochain départ : passe automatiquement à l'événement suivant
+  (function () {
+    var events = [
+      { d: "2027-04-04T09:00:00+02:00", n: "LIGHT ON TRAIL Pierre-Percée*** · 4 avril 2027", u: "https://www.lightontrail.com/" },
+      { d: "2027-05-06T09:00:00+02:00", n: "LIGHT ON RUN Madine** · 6 mai 2027", u: "https://www.lightonrun.com/" },
+      { d: "2027-05-16T09:00:00+02:00", n: "LIGHT ON TRI Woippy · 16 mai 2027", u: "https://www.lightontri.com/woippy.html" },
+      { d: "2027-06-12T09:00:00+02:00", n: "LIGHT ON TRI Pierre-Percée*** · 12-13 juin 2027", u: "https://www.lightontri.com/pierre-percee.html" },
+      { d: "2027-09-05T08:00:00+02:00", n: "LIGHT ON BIKE Pierre-Percée*** · 5 septembre 2027", u: "https://www.lightonbike.com/" },
+      { d: "2027-09-18T09:00:00+02:00", n: "LIGHT ON TRI Madine · 18-19 septembre 2027", u: "https://www.lightontri.com/madine.html" }
+    ];
+    var now = Date.now(), next = null;
+    for (var i = 0; i < events.length; i++) { if (new Date(events[i].d).getTime() > now) { next = events[i]; break; } }
+    var band = document.querySelector(".next");
+    if (!next) { band.hidden = true; return; }
+    document.getElementById("nextName").textContent = next.n;
+    document.getElementById("nextLink").href = next.u;
+    document.getElementById("nextDays").textContent = Math.ceil((new Date(next.d).getTime() - now) / 86400000);
+  })();
+</script>
+</body>
+</html>
